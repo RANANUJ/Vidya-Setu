@@ -6,115 +6,178 @@
 
 @section('content')
 
-<div class="mb-4">
-    <h4 class="fw-bold mb-1">Welcome to Vidya Setu</h4>
-    <p class="text-muted mb-0">
-        Your school's administration overview.
-    </p>
+<div class="d-flex flex-wrap justify-content-between
+            align-items-center mb-4 gap-2">
+    <div>
+        <h4 class="fw-bold mb-1">Welcome to Vidya Setu</h4>
+        <p class="vs-muted mb-0">
+            Here's your school's administration overview.
+        </p>
+    </div>
+
+    <span class="badge rounded-pill text-bg-light border p-2">
+        Dashboard preview
+    </span>
 </div>
+
+{{-- Statistics --}}
 
 <div class="row g-3 mb-4">
 
-    <div class="col-12 col-sm-6 col-xl-3">
-        <div class="vs-card p-3 h-100">
-            <div class="d-flex justify-content-between">
-                <div>
-                    <div class="text-muted small">Total Students</div>
-                    <h3 class="fw-bold mt-2 mb-0">—</h3>
-                    <div class="small text-muted mt-2">
-                        Data not connected
-                    </div>
-                </div>
-                <div class="vs-stat-icon bg-primary-subtle text-primary">
-                    <i class="bi bi-people-fill"></i>
-                </div>
-            </div>
-        </div>
-    </div>
+    @php
+        $statistics = [
+            [
+                'title' => 'Total Students',
+                'icon' => 'bi-people-fill',
+                'style' => 'vs-purple-soft',
+            ],
+            [
+                'title' => 'Total Teachers',
+                'icon' => 'bi-person-workspace',
+                'style' => 'vs-green-soft',
+            ],
+            [
+                'title' => 'Fee Collection',
+                'icon' => 'bi-currency-rupee',
+                'style' => 'vs-orange-soft',
+            ],
+            [
+                'title' => "Today's Attendance",
+                'icon' => 'bi-calendar-check',
+                'style' => 'vs-blue-soft',
+            ],
+        ];
+    @endphp
 
-    <div class="col-12 col-sm-6 col-xl-3">
-        <div class="vs-card p-3 h-100">
-            <div class="d-flex justify-content-between">
-                <div>
-                    <div class="text-muted small">Total Teachers</div>
-                    <h3 class="fw-bold mt-2 mb-0">—</h3>
-                    <div class="small text-muted mt-2">
-                        Data not connected
+    @foreach ($statistics as $stat)
+        <div class="col-12 col-sm-6 col-xl-3">
+            <div class="vs-card p-3 h-100">
+                <div class="d-flex justify-content-between
+                            align-items-center">
+                    <div>
+                        <div class="vs-muted small">
+                            {{ $stat['title'] }}
+                        </div>
+                        <h3 class="fw-bold mt-3 mb-1">—</h3>
+                        <div class="small vs-muted">
+                            Awaiting school data
+                        </div>
                     </div>
-                </div>
-                <div class="vs-stat-icon bg-success-subtle text-success">
-                    <i class="bi bi-person-workspace"></i>
-                </div>
-            </div>
-        </div>
-    </div>
 
-    <div class="col-12 col-sm-6 col-xl-3">
-        <div class="vs-card p-3 h-100">
-            <div class="d-flex justify-content-between">
-                <div>
-                    <div class="text-muted small">Fee Collection</div>
-                    <h3 class="fw-bold mt-2 mb-0">—</h3>
-                    <div class="small text-muted mt-2">
-                        Data not connected
+                    <div class="vs-stat-icon {{ $stat['style'] }}">
+                        <i class="bi {{ $stat['icon'] }}"></i>
                     </div>
-                </div>
-                <div class="vs-stat-icon bg-warning-subtle text-warning">
-                    <i class="bi bi-currency-rupee"></i>
                 </div>
             </div>
         </div>
-    </div>
-
-    <div class="col-12 col-sm-6 col-xl-3">
-        <div class="vs-card p-3 h-100">
-            <div class="d-flex justify-content-between">
-                <div>
-                    <div class="text-muted small">Today's Attendance</div>
-                    <h3 class="fw-bold mt-2 mb-0">—</h3>
-                    <div class="small text-muted mt-2">
-                        Data not connected
-                    </div>
-                </div>
-                <div class="vs-stat-icon bg-info-subtle text-info">
-                    <i class="bi bi-calendar-check"></i>
-                </div>
-            </div>
-        </div>
-    </div>
+    @endforeach
 
 </div>
 
-<div class="row g-3">
+{{-- Analytics --}}
+
+<div class="row g-3 mb-4">
 
     <div class="col-12 col-xl-8">
-        <div class="vs-card p-4 h-100">
-            <h5 class="fw-semibold mb-3">School Overview</h5>
-            <div class="text-muted text-center py-5">
-                <i class="bi bi-bar-chart-line fs-1 d-block mb-3"></i>
-                Dashboard charts will appear here when the
-                academic and financial modules are connected.
+        <div class="vs-card p-3 p-md-4 h-100">
+
+            <div class="d-flex justify-content-between
+                        align-items-center mb-3">
+                <div>
+                    <h5 class="vs-section-title mb-1">
+                        Examination Analytics
+                    </h5>
+                    <div class="small vs-muted">
+                        Illustrative preview data only
+                    </div>
+                </div>
+
+                <button class="btn btn-sm btn-light"
+                        type="button"
+                        aria-label="More chart options">
+                    <i class="bi bi-three-dots"></i>
+                </button>
             </div>
+
+            <div style="height: 300px; position: relative;">
+                <canvas id="examResultsChart"
+                        aria-label="Illustrative examination analytics line chart">
+                </canvas>
+            </div>
+
         </div>
     </div>
 
     <div class="col-12 col-xl-4">
-        <div class="vs-card p-4 h-100">
-            <h5 class="fw-semibold mb-3">Quick Access</h5>
+        <div class="vs-card p-3 p-md-4 h-100">
+
+            <h5 class="vs-section-title mb-1">
+                Student Distribution
+            </h5>
+
+            <div class="small vs-muted mb-3">
+                Illustrative preview data only
+            </div>
+
+            <div style="height: 300px; position: relative;">
+                <canvas id="studentDistributionChart"
+                        aria-label="Illustrative student distribution doughnut chart">
+                </canvas>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+{{-- Quick Access --}}
+
+<div class="row g-3">
+
+    <div class="col-12 col-lg-8">
+        <div class="vs-card p-3 p-md-4 h-100">
+
+            <h5 class="vs-section-title mb-3">
+                School Overview
+            </h5>
+
+            <div class="text-center py-5">
+                <i class="bi bi-mortarboard fs-1 text-primary"></i>
+
+                <p class="vs-muted mt-3 mb-1">
+                    Your school overview will appear here.
+                </p>
+
+                <small class="vs-muted">
+                    Academic and administrative modules are
+                    not connected yet.
+                </small>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="col-12 col-lg-4">
+        <div class="vs-card p-3 p-md-4 h-100">
+
+            <h5 class="vs-section-title mb-3">
+                Quick Access
+            </h5>
 
             <div class="d-grid gap-2">
+
                 <a href="#" class="btn btn-outline-primary text-start">
                     <i class="bi bi-person-plus me-2"></i>
                     New Admission
                 </a>
 
                 <a href="#" class="btn btn-outline-primary text-start">
-                    <i class="bi bi-person-plus-fill me-2"></i>
+                    <i class="bi bi-people me-2"></i>
                     Register Student
                 </a>
 
                 <a href="#" class="btn btn-outline-primary text-start">
-                    <i class="bi bi-cash me-2"></i>
+                    <i class="bi bi-cash-stack me-2"></i>
                     Record Fee Payment
                 </a>
 
@@ -122,6 +185,7 @@
                     <i class="bi bi-calendar-check me-2"></i>
                     Manage Attendance
                 </a>
+
             </div>
         </div>
     </div>
