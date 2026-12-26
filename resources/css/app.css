@@ -1,19 +1,179 @@
+
 @import 'bootstrap/dist/css/bootstrap.min.css';
 @import 'bootstrap-icons/font/bootstrap-icons.css';
 
+/* =====================================
+   VIDYA SETU - GLOBAL DESIGN VARIABLES
+===================================== */
+
 :root {
-    --vs-primary: #2563eb;
-    --vs-primary-dark: #1d4ed8;
-    --vs-sidebar: #172554;
-    --vs-sidebar-hover: #1e3a8a;
-    --vs-background: #f5f7fb;
-    --vs-text: #1e293b;
-    --vs-muted: #64748b;
-    --vs-border: #e2e8f0;
+    color-scheme: light;
+
+    --vs-primary: #873CE0;
+    --vs-primary-dark: #6829B8;
+    --vs-primary-light: #A96BF0;
+
+    --vs-sidebar: #7540CB;
+    --vs-sidebar-dark: #6230B5;
+    --vs-sidebar-hover: rgba(255, 255, 255, 0.15);
+
+    --vs-background: #F8F6FC;
+    --vs-surface: #FFFFFF;
+    --vs-surface-soft: #F1E9FF;
+
+    --vs-text: #29243A;
+    --vs-muted: #858093;
+    --vs-border: #EEEAF4;
+
+    --vs-success: #28A879;
+    --vs-warning: #F2AA42;
+    --vs-danger: #E65D75;
+    --vs-info: #55B9DC;
+
+    --vs-purple-soft: #F0E5FF;
+    --vs-blue-soft: #DDF5FC;
+    --vs-orange-soft: #FFF0E5;
+    --vs-green-soft: #E3F7EC;
+
+    --vs-radius: 14px;
+    --vs-radius-small: 10px;
+
+    --vs-shadow:
+        0 4px 18px rgba(57, 35, 91, 0.06);
+
+    --vs-shadow-hover:
+        0 8px 24px rgba(57, 35, 91, 0.10);
+}
+
+/* =====================================
+   BASE STYLES
+===================================== */
+
+* {
+    box-sizing: border-box;
 }
 
 body {
-    font-family: Arial, Helvetica, sans-serif;
-    background-color: var(--vs-background);
+    min-height: 100vh;
+    margin: 0;
+    font-family: Inter, -apple-system, BlinkMacSystemFont,
+        "Segoe UI", sans-serif;
+    font-size: 14px;
+    background: var(--vs-background);
     color: var(--vs-text);
+    -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+a {
+    color: var(--vs-primary);
+    text-decoration: none;
+}
+
+/* =====================================
+   BOOTSTRAP THEME OVERRIDES
+===================================== */
+
+.btn-primary {
+    --bs-btn-bg: var(--vs-primary);
+    --bs-btn-border-color: var(--vs-primary);
+    --bs-btn-hover-bg: var(--vs-primary-dark);
+    --bs-btn-hover-border-color: var(--vs-primary-dark);
+    --bs-btn-active-bg: var(--vs-primary-dark);
+    --bs-btn-active-border-color: var(--vs-primary-dark);
+}
+
+.btn-outline-primary {
+    --bs-btn-color: var(--vs-primary);
+    --bs-btn-border-color: var(--vs-primary);
+    --bs-btn-hover-bg: var(--vs-primary);
+    --bs-btn-hover-border-color: var(--vs-primary);
+}
+
+.text-primary {
+    color: var(--vs-primary) !important;
+}
+
+.bg-primary {
+    background-color: var(--vs-primary) !important;
+}
+
+/* =====================================
+   SHARED COMPONENTS
+===================================== */
+
+.vs-card {
+    background: var(--vs-surface);
+    border: 1px solid var(--vs-border);
+    border-radius: var(--vs-radius);
+    box-shadow: var(--vs-shadow);
+    transition: box-shadow 0.2s ease;
+}
+
+.vs-card:hover {
+    box-shadow: var(--vs-shadow-hover);
+}
+
+.vs-muted {
+    color: var(--vs-muted);
+}
+
+.vs-section-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--vs-text);
+}
+
+.vs-stat-icon {
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    font-size: 20px;
+}
+
+.vs-purple-soft {
+    background: var(--vs-purple-soft);
+    color: var(--vs-primary);
+}
+
+.vs-blue-soft {
+    background: var(--vs-blue-soft);
+    color: #249FC5;
+}
+
+.vs-orange-soft {
+    background: var(--vs-orange-soft);
+    color: #E79A37;
+}
+
+.vs-green-soft {
+    background: var(--vs-green-soft);
+    color: #239B6C;
+}
+
+/* =====================================
+   RESPONSIVE FOUNDATION
+===================================== */
+
+img {
+    max-width: 100%;
+}
+
+@media (max-width: 767.98px) {
+    body {
+        font-size: 13px;
+    }
+
+    .vs-card {
+        border-radius: 12px;
+    }
 }
